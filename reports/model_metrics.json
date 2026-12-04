@@ -37,65 +37,65 @@
   },
   "models": {
     "gbdt_baseline": {
-      "roc_auc": 0.9754,
-      "pr_auc": 0.2772,
-      "recall_at_0.1pct_fpr": 0.3379,
-      "recall_at_0.5pct_fpr": 0.5659,
-      "recall_at_1pct_fpr": 0.637,
-      "brier": 0.000921,
-      "ece": 0.000145
+      "roc_auc": 0.9752,
+      "pr_auc": 0.271,
+      "recall_at_0.1pct_fpr": 0.3347,
+      "recall_at_0.5pct_fpr": 0.5575,
+      "recall_at_1pct_fpr": 0.6412,
+      "brier": 0.000925,
+      "ece": 0.000142
     },
     "gbdt_graph": {
-      "roc_auc": 0.9834,
-      "pr_auc": 0.4605,
-      "recall_at_0.1pct_fpr": 0.5073,
-      "recall_at_0.5pct_fpr": 0.6935,
-      "recall_at_1pct_fpr": 0.7312,
-      "brier": 0.000768,
-      "ece": 0.000256
+      "roc_auc": 0.9843,
+      "pr_auc": 0.4699,
+      "recall_at_0.1pct_fpr": 0.5084,
+      "recall_at_0.5pct_fpr": 0.6904,
+      "recall_at_1pct_fpr": 0.7667,
+      "brier": 0.00076,
+      "ece": 0.000231
     },
     "gat": {
-      "roc_auc": 0.9829,
-      "pr_auc": 0.2424,
-      "recall_at_0.1pct_fpr": 0.3264,
-      "recall_at_0.5pct_fpr": 0.5889,
-      "recall_at_1pct_fpr": 0.7008,
-      "brier": 0.000959,
-      "ece": 0.000384
+      "roc_auc": 0.9824,
+      "pr_auc": 0.2092,
+      "recall_at_0.1pct_fpr": 0.2918,
+      "recall_at_0.5pct_fpr": 0.5607,
+      "recall_at_1pct_fpr": 0.6893,
+      "brier": 0.000979,
+      "ece": 0.000299
     },
     "fraudsense": {
-      "roc_auc": 0.9846,
-      "pr_auc": 0.4855,
-      "recall_at_0.1pct_fpr": 0.5199,
-      "recall_at_0.5pct_fpr": 0.7207,
-      "recall_at_1pct_fpr": 0.7615,
-      "brier": 0.000753,
-      "ece": 0.000248
+      "roc_auc": 0.9849,
+      "pr_auc": 0.487,
+      "recall_at_0.1pct_fpr": 0.523,
+      "recall_at_0.5pct_fpr": 0.705,
+      "recall_at_1pct_fpr": 0.7793,
+      "brier": 0.00075,
+      "ece": 0.00022
     }
   },
   "model_notes": {
     "gbdt_baseline": "Gradient-boosted trees, 16 transaction + payer-history features, no counterparty or graph information.",
     "gbdt_graph": "Gradient-boosted trees, 30 features incl. 14 relational (counterparty / network) features.",
     "gat": "2-layer, 4-head GAT (64-dim) on hourly account-graph snapshots + MLP risk head over 50 tx features; 50,625 parameters.",
-    "fraudsense": "Calibrated ensemble: 0.25 x GAT + 0.75 x gbdt_graph (weight chosen on val_a)."
+    "fraudsense": "Calibrated ensemble: 0.20 x GAT + 0.80 x gbdt_graph (weight chosen on val_a)."
   },
   "conformal": {
     "alpha": 0.09999999999999998,
     "target_coverage": 0.9,
     "method": "class-conditional (Mondrian) split conformal, s(x,y) = 1 - p_y, calibrated on val_a + val_b (Sept 7-8)",
-    "p_min_fraud": 0.000799,
-    "p_max_legit": 0.000477,
-    "test_marginal_coverage": 0.89431,
-    "test_fraud_coverage": 0.9142,
-    "test_legit_coverage": 0.89428,
-    "singleton_rate": 0.96511,
+    "p_min_fraud": 0.000812,
+    "p_max_legit": 0.00041,
+    "test_marginal_coverage": 0.8994,
+    "test_fraud_coverage": 0.8944,
+    "test_legit_coverage": 0.89941,
+    "singleton_rate": 0.9583,
     "ambiguous_set_rate": 0.0,
-    "empty_set_rate": 0.03489,
-    "singleton_accuracy": 0.92664
+    "empty_set_rate": 0.0417,
+    "singleton_accuracy": 0.93853
   },
   "router": {
-    "theta_hold": 0.01674,
-    "theta_challenge": 0.000799,
+    "theta_hold": 0.014823,
+    "theta_challenge": 0.000812,
     "rule": "ALLOW if the conformal set is {LEGIT}; otherwise CHALLENGE, upgraded to HOLD when p >= theta_hold and the expected payoff of HOLD exceeds CHALLENGE (amount-aware). Releasing a HOLD of INR 50,000 or more needs supervisor approval.",
     "payoff_params": {
       "alpha": 1.0,
@@ -108,17 +108,17 @@
     },
     "results": {
       "fraudsense_router": {
-        "allow_rate": 0.89334,
-        "challenge_rate": 0.09704,
-        "hold_rate": 0.00961,
-        "fraud_held": 0.7573,
-        "fraud_challenged_or_held": 0.955,
-        "fraud_missed_allowed": 0.045,
-        "legit_hold_rate": 0.00878,
-        "legit_challenge_rate": 0.09693,
-        "hold_precision": 0.0873,
-        "fraud_amount_stopped_pct": 0.8319,
-        "net_payoff_inr_per_10k_tx": 214073623.0
+        "allow_rate": 0.89847,
+        "challenge_rate": 0.09267,
+        "hold_rate": 0.00887,
+        "fraud_held": 0.7636,
+        "fraud_challenged_or_held": 0.9487,
+        "fraud_missed_allowed": 0.0513,
+        "legit_hold_rate": 0.00803,
+        "legit_challenge_rate": 0.09256,
+        "hold_precision": 0.0954,
+        "fraud_amount_stopped_pct": 0.9666,
+        "net_payoff_inr_per_10k_tx": 265884792.0
       },
       "always_allow": {
         "allow_rate": 1.0,
@@ -134,50 +134,50 @@
         "net_payoff_inr_per_10k_tx": -365171510.0
       },
       "gbdt_baseline_same_volume": {
-        "allow_rate": 0.89334,
-        "challenge_rate": 0.09704,
-        "hold_rate": 0.00961,
-        "fraud_held": 0.6308,
-        "fraud_challenged_or_held": 0.9205,
-        "fraud_missed_allowed": 0.0795,
-        "legit_hold_rate": 0.00893,
-        "legit_challenge_rate": 0.09683,
-        "hold_precision": 0.0727,
-        "fraud_amount_stopped_pct": 0.6253,
-        "net_payoff_inr_per_10k_tx": 118559488.0
+        "allow_rate": 0.89847,
+        "challenge_rate": 0.09267,
+        "hold_rate": 0.00887,
+        "fraud_held": 0.6182,
+        "fraud_challenged_or_held": 0.9048,
+        "fraud_missed_allowed": 0.0952,
+        "legit_hold_rate": 0.00819,
+        "legit_challenge_rate": 0.09245,
+        "hold_precision": 0.0772,
+        "fraud_amount_stopped_pct": 0.6106,
+        "net_payoff_inr_per_10k_tx": 112919399.0
       },
       "gbdt_graph_same_volume": {
-        "allow_rate": 0.89334,
-        "challenge_rate": 0.09704,
-        "hold_rate": 0.00961,
-        "fraud_held": 0.7228,
-        "fraud_challenged_or_held": 0.9477,
-        "fraud_missed_allowed": 0.0523,
-        "legit_hold_rate": 0.00882,
-        "legit_challenge_rate": 0.0969,
-        "hold_precision": 0.0833,
-        "fraud_amount_stopped_pct": 0.5208,
-        "net_payoff_inr_per_10k_tx": 106905864.0
+        "allow_rate": 0.89847,
+        "challenge_rate": 0.09267,
+        "hold_rate": 0.00887,
+        "fraud_held": 0.7437,
+        "fraud_challenged_or_held": 0.9456,
+        "fraud_missed_allowed": 0.0544,
+        "legit_hold_rate": 0.00805,
+        "legit_challenge_rate": 0.09254,
+        "hold_precision": 0.0929,
+        "fraud_amount_stopped_pct": 0.6118,
+        "net_payoff_inr_per_10k_tx": 135914320.0
       },
       "gat_same_volume": {
-        "allow_rate": 0.89334,
-        "challenge_rate": 0.09704,
-        "hold_rate": 0.00961,
-        "fraud_held": 0.6841,
-        "fraud_challenged_or_held": 0.9425,
-        "fraud_missed_allowed": 0.0575,
-        "legit_hold_rate": 0.00887,
-        "legit_challenge_rate": 0.09686,
-        "hold_precision": 0.0788,
-        "fraud_amount_stopped_pct": 0.9761,
-        "net_payoff_inr_per_10k_tx": 262442785.0
+        "allow_rate": 0.89847,
+        "challenge_rate": 0.09267,
+        "hold_rate": 0.00887,
+        "fraud_held": 0.6506,
+        "fraud_challenged_or_held": 0.9446,
+        "fraud_missed_allowed": 0.0554,
+        "legit_hold_rate": 0.00816,
+        "legit_challenge_rate": 0.09244,
+        "hold_precision": 0.0813,
+        "fraud_amount_stopped_pct": 0.9754,
+        "net_payoff_inr_per_10k_tx": 256776373.0
       }
     }
   },
   "by_pattern_type_test": {
     "BIPARTITE": {
       "tx": 44,
-      "held": 0.909,
+      "held": 0.886,
       "held_or_challenged": 1.0
     },
     "CYCLE": {
@@ -187,7 +187,7 @@
     },
     "FAN-IN": {
       "tx": 57,
-      "held": 0.965,
+      "held": 0.947,
       "held_or_challenged": 1.0
     },
     "FAN-OUT": {
@@ -202,7 +202,7 @@
     },
     "RANDOM": {
       "tx": 43,
-      "held": 0.93,
+      "held": 1.0,
       "held_or_challenged": 1.0
     },
     "SCATTER-GATHER": {
@@ -212,20 +212,20 @@
     },
     "STACK": {
       "tx": 84,
-      "held": 0.905,
+      "held": 0.917,
       "held_or_challenged": 1.0
     },
     "UNANNOTATED_LAUNDERING": {
       "tx": 371,
-      "held": 0.45,
-      "held_or_challenged": 0.884
+      "held": 0.461,
+      "held_or_challenged": 0.868
     }
   },
   "latency_ms_single_tx": {
-    "p50": 2.481,
-    "p99": 4.366,
+    "p50": 2.514,
+    "p99": 3.782,
     "note": "Model inference only (GBDT + GAT risk head with cached node embeddings); excludes feature lookups and HTTP."
   },
-  "runtime_minutes": 17.5,
-  "model_version": "fraudsense-20261203-0049"
+  "runtime_minutes": 32.4,
+  "model_version": "fraudsense-20261205-0005"
 }
